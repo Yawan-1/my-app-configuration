@@ -1,0 +1,47 @@
+{
+    "cli": {
+        "version": ">= 9.1.0",
+        "appVersionSource": "local"
+    },
+    "build": {
+        "development": {
+            "developmentClient": true,
+            "distribution": "internal",
+            "ios": {
+                "simulator": false
+            },
+            "cache": {
+                "key": "dev-v1.5"
+            },
+            "android": {
+                "buildType": "apk",
+                "gradleCommand": ":app:assembleDebug"
+            },
+            "env": {
+                "ANDROID_HOME": "C:/User/henry/AppData/Local/Android/Sdk"
+            }
+        },
+        "preview": {
+            "distribution": "internal",
+            "env": {
+                "ANDROID_HOME": "C:/User/henry/AppData/Local/Android/Sdk",
+                "SENTRY_AUTH_TOKEN": "some_token",
+                "SENTRY_ORG": "carregion-1h",
+                "SENTRY_PROJECT": "carregion-app"
+            },
+            "channel": "preview"
+        },
+        "production": {
+            "env": {
+                "ANDROID_HOME": "C:/User/henry/AppData/Local/Android/Sdk",
+                "SENTRY_AUTH_TOKEN": "some_token",
+                "SENTRY_ORG": "carregion-1h",
+                "SENTRY_PROJECT": "carregion-app"
+            },
+            "android": {
+                "buildType": "app-bundle"
+            },
+            "channel": "production"
+        }
+    }
+}
